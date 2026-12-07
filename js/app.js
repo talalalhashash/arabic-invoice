@@ -71,7 +71,11 @@ let state = load();
 
 /* ---------- 4) أدوات مساعدة ---------- */
 const $ = (id) => document.getElementById(id);
-const num = (v) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : 0);
+// يحوّل المدخل إلى رقم؛ أي قيمة سالبة أو غير صالحة تُعامل كصفر
+const num = (v) => {
+  const n = parseFloat(v);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+};
 
 function money(n) {
   const d = THREE_DECIMALS.includes(state.currency) ? 3
