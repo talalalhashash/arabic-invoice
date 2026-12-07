@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مولّد الفواتير المجاني بالعربية | فاتورة PDF خلال دقيقة</title>
+  <meta name="description" content="أداة مجانية لإنشاء الفواتير وعروض الأسعار بالعربية مع حساب الضريبة والخصم وحفظها PDF من المتصفح مباشرة. بدون تسجيل، وبياناتك تبقى على جهازك.">
+  <meta name="keywords" content="فاتورة, مولد فواتير, فاتورة PDF, عرض سعر, فاتورة ضريبية, فاتورة مجانية">
+  
+  <link rel="canonical" href="https://talalalhashash.github.io/arabic-invoice/">
+  <meta property="og:title" content="مولّد الفواتير المجاني بالعربية">
+  <meta property="og:description" content="أنشئ فاتورة أو عرض سعر احترافي واحفظه PDF مجاناً وبدون تسجيل.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://talalalhashash.github.io/arabic-invoice/">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="container">
+    <h1>🧾 مولّد الفواتير المجاني</h1>
+    <p>أنشئ فاتورة أو عرض سعر احترافي بالعربية واحفظه PDF خلال دقيقة. بدون تسجيل — بياناتك محفوظة على جهازك فقط.</p>
+  </div>
+</header>
+
+<main class="container layout">
+
+  <!-- ========== المحرّر ========== -->
+  <section class="editor no-print" aria-label="بيانات الفاتورة">
+
+    <div class="toolbar">
+      <button type="button" class="btn primary" id="btnPrint">🖨️ طباعة / حفظ PDF</button>
+      <button type="button" class="btn" id="btnNew">➕ فاتورة جديدة</button>
+      <button type="button" class="btn danger" id="btnReset">🗑️ مسح الكل</button>
+    </div>
+
+    <fieldset>
+      <legend>المستند</legend>
+      <div class="grid-2">
+        <label>النوع
+          <select id="docType">
+            <option>فاتورة</option>
+            <option>فاتورة ضريبية</option>
+            <option>عرض سعر</option>
+            <option>إيصال استلام</option>
+          </select>
+        </label>
+        <label>الرقم
+          <input id="docNumber" type="text" placeholder="INV-0001">
+        </label>
+        <label>التاريخ
+          <input id="docDate" type="date">
+        </label>
+        <label>تاريخ الاستحقاق
+          <input id="dueDate" type="date">
+        </label>
+        <label>العملة
+          <select id="currency">
+            <optgroup label="الخليج العربي">
+              <option value="SAR">السعودية — ريال (SAR)</option>
+              <option value="AED">الإمارات — درهم (AED)</option>
+              <option value="KWD">الكويت — دينار (KWD)</option>
+              <option value="QAR">قطر — ريال (QAR)</option>
+              <option value="BHD">البحرين — دينار (BHD)</option>
+              <option value="OMR">عُمان — ريال (OMR)</option>
+              <option value="YER">اليمن — ريال (YER)</option>
+            </optgroup>
+            <optgroup label="المشرق العربي">
+              <option value="IQD">العراق — دينار (IQD)</option>
+              <option value="JOD">الأردن / فلسطين — دينار (JOD)</option>
+              <option value="ILS">فلسطين — شيكل (ILS)</option>
+              <option value="SYP">سوريا — ليرة (SYP)</option>
+              <option value="LBP">لبنان — ليرة (LBP)</option>
+            </optgroup>
+            <optgroup label="وادي النيل والقرن الأفريقي">
+              <option value="EGP">مصر — جنيه (EGP)</option>
+              <option value="SDG">السودان — جنيه (SDG)</option>
+              <option value="SOS">الصومال — شلن (SOS)</option>
+              <option value="DJF">جيبوتي — فرنك (DJF)</option>
+              <option value="KMF">جزر القمر — فرنك (KMF)</option>
+            </optgroup>
+            <optgroup label="المغرب العربي">
+              <option value="MAD">المغرب — درهم (MAD)</option>
+              <option value="DZD">الجزائر — دينار (DZD)</option>
+              <option value="TND">تونس — دينار (TND)</option>
+              <option value="LYD">ليبيا — دينار (LYD)</option>
+              <option value="MRU">موريتانيا — أوقية (MRU)</option>
+            </optgroup>
+            <optgroup label="عملات عالمية">
+              <option value="USD">دولار أمريكي (USD)</option>
+              <option value="EUR">يورو (EUR)</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>اللون الرئيسي
+          <input id="accent" type="color">
+        </label>
+      </div>
+      <p id="taxWarning" class="warning" role="alert" hidden>
+        ⚠️ <strong>تنبيه للمنشآت في السعودية:</strong> هذه الأداة لا تُصدر فواتير إلكترونية متوافقة مع نظام «فاتورة»
+        (رمز QR والربط مع هيئة الزكاة والضريبة والجمارك). إذا كانت منشأتك مسجّلة في ضريبة القيمة المضافة
+        فاستخدم نظام فوترة معتمداً لدى الهيئة. الأداة مناسبة لعروض الأسعار والفواتير غير الضريبية والإيصالات.
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>بياناتك (المُصدِر)</legend>
+      <label>الاسم / اسم المنشأة
+        <input id="sellerName" type="text" placeholder="مثال: مؤسسة النور للتصميم">
+      </label>
+      <label>العنوان ووسائل التواصل
+        <textarea id="sellerInfo" rows="2" placeholder="الرياض — 05xxxxxxxx — mail@example.com"></textarea>
+      </label>
+      <label>الرقم الضريبي (اختياري)
+        <input id="sellerTax" type="text" placeholder="3xxxxxxxxxxxxx3">
+      </label>
+      <div class="logo-row">
+        <label class="file-label">شعار (اختياري، أقل من 300KB)
+          <input id="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+        </label>
+        <button type="button" class="btn small" id="btnRemoveLogo">إزالة الشعار</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>بيانات العميل</legend>
+      <label>اسم العميل
+        <input id="clientName" type="text" placeholder="اسم العميل أو الشركة">
+      </label>
+      <label>عنوان / تواصل العميل
+        <textarea id="clientInfo" rows="2" placeholder="المدينة — الهاتف — البريد"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>البنود</legend>
+      <div class="items-head" aria-hidden="true">
+        <span>الوصف</span><span>الكمية</span><span>السعر</span><span></span>
+      </div>
+      <div id="itemsEditor"></div>
+      <button type="button" class="btn small" id="btnAddItem">➕ إضافة بند</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>الضريبة والخصم والملاحظات</legend>
+      <div class="grid-2">
+        <label>نسبة الضريبة %
+          <input id="taxRate" type="number" min="0" max="100" step="0.01">
+        </label>
+        <label>الخصم (مبلغ)
+          <input id="discount" type="number" min="0" step="0.01">
+        </label>
+      </div>
+      <label>ملاحظات / شروط الدفع
+        <textarea id="notes" rows="3" placeholder="مثال: الدفع خلال 14 يوماً عبر التحويل البنكي."></textarea>
+      </label>
+    </fieldset>
+
+    <p class="hint">💾 يتم الحفظ تلقائياً في متصفحك. لحفظ PDF: اضغط «طباعة» ثم اختر «حفظ بتنسيق PDF».</p>
+  </section>
+
+  <!-- ========== المعاينة (هذا ما يُطبع) ========== -->
+  <section class="preview-wrap" aria-label="معاينة الفاتورة">
+    <article id="invoice" class="invoice">
+      <div class="inv-top">
+        <div class="inv-seller">
+          <img id="logoPreview" class="inv-logo" alt="الشعار" hidden>
+          <h2 data-bind="sellerName"></h2>
+          <p class="pre" data-bind="sellerInfo"></p>
+          <p class="muted" id="sellerTaxLine" hidden>الرقم الضريبي: <span data-bind="sellerTax"></span></p>
+        </div>
+        <div class="inv-meta">
+          <h3 class="inv-title" data-bind="docType"></h3>
+          <table>
+            <tr><th>الرقم</th><td data-bind="docNumber"></td></tr>
+            <tr><th>التاريخ</th><td data-bind="docDate"></td></tr>
+            <tr id="dueRow"><th>الاستحقاق</th><td data-bind="dueDate"></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="inv-client">
+        <span class="label">إلى:</span>
+        <strong data-bind="clientName"></strong>
+        <p class="pre" data-bind="clientInfo"></p>
+      </div>
+
+      <table class="inv-items">
+        <thead>
+          <tr><th>#</th><th>الوصف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>
+        </thead>
+        <tbody id="itemsPreview"></tbody>
+      </table>
+
+      <table class="inv-totals">
+        <tr><th>المجموع الفرعي</th><td id="tSubtotal"></td></tr>
+        <tr id="discountRow"><th>الخصم</th><td id="tDiscount"></td></tr>
+        <tr id="taxRow"><th>الضريبة (<span id="tTaxRate"></span>%)</th><td id="tTax"></td></tr>
+        <tr class="grand"><th>الإجمالي المستحق</th><td id="tTotal"></td></tr>
+      </table>
+
+      <div class="inv-notes" id="notesBox">
+        <strong>ملاحظات</strong>
+        <p class="pre" data-bind="notes"></p>
+      </div>
+
+      <p class="inv-footer">شكراً لتعاملكم معنا</p>
+    </article>
+  </section>
+</main>
+
+<!-- ========== قسم الدخل: خدمات مخصصة + دعم ========== -->
+<section class="container support no-print">
+  <div class="card">
+    <h2>تحتاج نسخة مخصّصة لنشاطك؟</h2>
+    <p>أصمّم لك نموذج فاتورة بهوية شركتك، أو أداة ويب خاصة بأعمالك (عروض أسعار، كشوف حساب، إيصالات…).</p>
+    <a class="btn primary" id="contactLink" href="#" target="_blank" rel="noopener">📩 تواصل معي</a>
+    <a class="btn" id="sponsorLink" href="#" target="_blank" rel="noopener" hidden>☕ ادعم الأداة</a>
+  </div>
+  <!-- مساحة لاحقة لرابط إحالة أو إعلان بعد قبول الموقع في برنامج إعلانات مجاني -->
+</section>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <p>أداة مفتوحة المصدر — <a id="repoLink" href="#" target="_blank" rel="noopener">الكود على GitHub</a> — لا نرسل أي بيانات إلى أي خادم.</p>
+    <p class="disclaimer">الأداة لا تغني عن أنظمة الفوترة الإلكترونية المعتمدة رسمياً في بلدك.</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
