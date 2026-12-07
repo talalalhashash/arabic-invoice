@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://talalalhashash.github.io/arabic-invoice/sitemap.xml
