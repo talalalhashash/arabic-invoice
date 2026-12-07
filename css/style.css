@@ -1,0 +1,146 @@
+/* ===== أساسيات ===== */
+:root {
+  --accent: #0f766e;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #b91c1c;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+a { color: var(--accent); }
+
+/* ===== الترويسة والتذييل ===== */
+.site-header { background: var(--accent); color: #fff; padding: 24px 0; margin-bottom: 24px; }
+.site-header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+.site-header p { margin: 0; opacity: .92; }
+.site-footer { text-align: center; color: var(--muted); padding: 24px 0; font-size: .9rem; }
+
+/* ===== التخطيط ===== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+/* ===== المحرّر ===== */
+.editor { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+
+fieldset { border: 1px solid var(--border); border-radius: var(--radius); margin: 0 0 14px; padding: 10px 12px; }
+legend { font-weight: 700; padding: 0 6px; color: var(--accent); }
+
+label { display: block; font-size: .88rem; color: var(--muted); margin-bottom: 8px; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 4px;
+  padding: 8px 10px; font: inherit; color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+input[type="color"] { height: 40px; padding: 2px; }
+textarea { resize: vertical; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+
+.items-head, .item-row {
+  display: grid; grid-template-columns: 1fr 64px 90px 34px; gap: 6px; align-items: center;
+}
+.items-head { font-size: .78rem; color: var(--muted); margin-bottom: 4px; }
+.item-row { margin-bottom: 6px; }
+.item-row input { margin: 0; }
+
+.logo-row { display: flex; gap: 8px; align-items: end; }
+.logo-row .file-label { flex: 1; margin: 0; }
+
+.hint { font-size: .82rem; color: var(--muted); margin: 0; }
+.warning {
+  margin: 6px 0 4px; padding: 10px 12px; font-size: .82rem; line-height: 1.7;
+  background: #fffbeb; color: #78350f; border: 1px solid #fcd34d; border-radius: 8px;
+}
+.disclaimer { font-size: .8rem; margin: 4px 0 0; }
+
+/* ===== الأزرار ===== */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.btn {
+  display: inline-block; cursor: pointer; text-decoration: none;
+  font: inherit; font-size: .9rem; padding: 8px 14px;
+  border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text);
+}
+.btn:hover { background: #f9fafb; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { color: var(--danger); }
+.btn.small { padding: 6px 10px; font-size: .82rem; }
+.btn.icon { padding: 6px 0; width: 34px; text-align: center; color: var(--danger); }
+
+/* ===== الفاتورة ===== */
+.preview-wrap { position: sticky; top: 16px; }
+.invoice {
+  background: #fff; border-radius: var(--radius); box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  padding: 40px; min-height: 900px; border-top: 6px solid var(--accent);
+}
+.inv-top { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.inv-logo { max-width: 140px; max-height: 80px; object-fit: contain; display: block; margin-bottom: 8px; }
+.inv-seller h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.inv-seller p { margin: 0 0 2px; }
+.inv-title { margin: 0 0 8px; font-size: 1.6rem; color: var(--accent); }
+.inv-meta table { border-collapse: collapse; font-size: .92rem; }
+.inv-meta th { text-align: right; color: var(--muted); font-weight: 400; padding: 2px 0 2px 14px; }
+
+.inv-client { background: #f9fafb; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; }
+.inv-client .label { color: var(--muted); margin-left: 6px; }
+.inv-client p { margin: 4px 0 0; }
+
+.inv-items { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: .95rem; }
+.inv-items th { background: var(--accent); color: #fff; font-weight: 600; padding: 8px 10px; text-align: right; }
+.inv-items td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.inv-items .num { white-space: nowrap; direction: ltr; text-align: left; }
+.inv-items .empty { text-align: center; color: var(--muted); }
+
+.inv-totals { margin-right: auto; border-collapse: collapse; min-width: 280px; }
+.inv-totals th { text-align: right; font-weight: 400; color: var(--muted); padding: 6px 10px; }
+.inv-totals td { text-align: left; direction: ltr; padding: 6px 10px; white-space: nowrap; }
+.inv-totals .grand th, .inv-totals .grand td {
+  font-weight: 700; color: var(--text); font-size: 1.1rem; border-top: 2px solid var(--accent);
+}
+
+.inv-notes { margin-top: 28px; font-size: .92rem; }
+.inv-notes p { margin: 4px 0 0; color: var(--muted); }
+.inv-footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+.pre { white-space: pre-line; }
+.muted { color: var(--muted); font-size: .9rem; }
+
+/* ===== قسم الدعم ===== */
+.support { margin-top: 32px; }
+.support .card { background: var(--card); border-radius: var(--radius); padding: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.support h2 { margin-top: 0; }
+
+/* ===== الطباعة: تُطبع الفاتورة فقط ===== */
+@page { size: A4; margin: 12mm; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .container { max-width: none; padding: 0; }
+  .layout { display: block; }
+  .preview-wrap { position: static; }
+  .invoice { box-shadow: none; border-radius: 0; padding: 0; min-height: 0; border-top-width: 4px; }
+  .inv-items th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .inv-client { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
