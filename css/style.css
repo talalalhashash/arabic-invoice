@@ -138,6 +138,8 @@ textarea { resize: vertical; }
   .site-header h1 { font-size: 1.3rem; }
   .site-header p { font-size: .9rem; }
   .editor { padding: 12px; }
+  /* قائمة العملات بعرض كامل حتى لا يُقصّ اسمها */
+  .grid-2 label:has(#currency) { grid-column: 1 / -1; }
   .invoice { padding: 20px 14px; min-height: 0; }
   .inv-top { flex-direction: column; gap: 14px; margin-bottom: 18px; }
   .inv-title { font-size: 1.3rem; margin-bottom: 4px; }
